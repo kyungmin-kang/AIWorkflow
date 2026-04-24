@@ -1,0 +1,175 @@
+version: 1
+steps:
+  PLANNING_PROOF:
+    packet_template: task_packets/templates/planning_task_packet.md
+    agent_family: planning
+    log_target: docs/planning/planning_progress.md
+    rules_doc: prototype_environment_rules.md
+    next_steps:
+      - PLAN_REVIEW_GATE
+  PLAN_REVIEW_GATE:
+    packet_template: task_packets/templates/plan_review_packet.md
+    agent_family: review
+    log_target: docs/review/pre_execution_review_log.md
+    rules_doc: docs/review/review_gate_rules.md
+    next_steps:
+      - PLANNING_PROOF
+      - PRODUCTION_EXECUTION
+  PRODUCTION_EXECUTION:
+    packet_template: task_packets/templates/execution_task_packet.md
+    agent_family: execution
+    log_target: docs/execution/implementation_progress.md
+    rules_doc: environment_and_execution_rules.md
+    next_steps:
+      - REVIEW_DEPLOYMENT
+  REVIEW_DEPLOYMENT:
+    packet_template: task_packets/templates/review_task_packet.md
+    agent_family: review
+    log_target: docs/review/review_log.md
+    rules_doc: environment_and_execution_rules.md
+    next_steps: []
+agents:
+  product_planner:
+    family: planning
+    display_name: Product Planner
+    default_skill: product-definition
+    default_skills:
+      - product-definition
+      - product-definition-interpreter
+      - decision-gate
+  data_reality_agent:
+    family: planning
+    display_name: Data Reality Agent
+    default_skill: data-reality-check
+    default_skills:
+      - data-reality-check
+  prototype_builder:
+    family: planning
+    display_name: Prototype Builder
+    default_skill: low-fidelity-app-build
+    default_skills:
+      - low-fidelity-app-build
+      - prototype-integration-check
+      - ui-design-system-foundation
+  api_architecture_planner:
+    family: planning
+    display_name: API/Architecture Planner
+    default_skill: prototype-backend-api
+    default_skills:
+      - prototype-backend-api
+      - prototype-to-production-mapper
+  efficiency_auditor:
+    family: planning
+    display_name: Efficiency Auditor
+    default_skill: efficiency-review
+    default_skills:
+      - efficiency-review
+  execution_planner:
+    family: planning
+    display_name: Execution Planner
+    default_skill: execution-plan-builder
+    default_skills:
+      - execution-plan-builder
+  frontend_execution_agent:
+    family: execution
+    display_name: Frontend Execution Agent
+    default_skill: vertical-slice-implementation
+    default_skills:
+      - vertical-slice-implementation
+      - implementation-strategy
+      - return-to-planning
+      - ui-design-system-foundation
+  backend_execution_agent:
+    family: execution
+    display_name: Backend Execution Agent
+    default_skill: vertical-slice-implementation
+    default_skills:
+      - vertical-slice-implementation
+      - implementation-strategy
+      - return-to-planning
+  api_execution_agent:
+    family: execution
+    display_name: API Execution Agent
+    default_skill: vertical-slice-implementation
+    default_skills:
+      - vertical-slice-implementation
+      - implementation-strategy
+      - return-to-planning
+  drift_reviewer:
+    family: review
+    display_name: Drift Reviewer
+    default_skill: drift-alignment-check
+    default_skills:
+      - drift-alignment-check
+      - execution-plan-drift-review
+      - drift-check
+  architecture_api_spec_reviewer:
+    family: review
+    display_name: Architecture/API Spec Reviewer
+    default_skill: architecture-api-spec-review
+    default_skills:
+      - architecture-api-spec-review
+  data_spec_reviewer:
+    family: review
+    display_name: Data Spec Reviewer
+    default_skill: data-spec-review
+    default_skills:
+      - data-spec-review
+  ux_functionality_spec_reviewer:
+    family: review
+    display_name: UX Functionality Spec Reviewer
+    default_skill: ux-functionality-spec-review
+    default_skills:
+      - ux-functionality-spec-review
+  efficiency_spec_reviewer:
+    family: review
+    display_name: Efficiency Spec Reviewer
+    default_skill: efficiency-spec-review
+    default_skills:
+      - efficiency-spec-review
+  safety_spec_reviewer:
+    family: review
+    display_name: Safety Spec Reviewer
+    default_skill: safety-spec-review
+    default_skills:
+      - safety-spec-review
+  pm_reviewer:
+    family: review
+    display_name: PM Reviewer
+    default_skill: pm-planning-alignment-review
+    default_skills:
+      - pm-planning-alignment-review
+      - pm-execution-readiness-review
+  qa_reviewer:
+    family: review
+    display_name: QA Reviewer
+    default_skill: qa-alignment-check
+    default_skills:
+      - qa-alignment-check
+  security_deployment_reviewer:
+    family: review
+    display_name: Security/Deployment Reviewer
+    default_skill: security-deployment-check
+    default_skills:
+      - security-deployment-check
+  preference_rule_curator:
+    family: governance
+    display_name: Preference Rule Curator
+    default_skill: repeated-mistake-capture
+    default_skills:
+      - repeated-mistake-capture
+  repeated_mistake_reviewer:
+    family: governance
+    display_name: Repeated Mistake Reviewer
+    default_skill: repeated-mistake-capture
+    default_skills:
+      - repeated-mistake-capture
+      - skill-authoring
+      - create-agent
+  spec_change_manager:
+    family: governance
+    display_name: Spec Change Manager
+    default_skill: skill-authoring
+    default_skills:
+      - skill-authoring
+      - create-agent
